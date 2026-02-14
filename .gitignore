@@ -1,0 +1,84 @@
+# =============================================================================
+# IMPORTANT: Do NOT commit these (secrets, build outputs, local config)
+# =============================================================================
+# - .env, .env.local, .env.production, .env.* (API keys, DB passwords)
+# - backend/application-prod.yml, *-prod.yml (production DB credentials)
+# - backend/target/, *.jar (build artifacts)
+# - frontend/dist/ (production build)
+# - backend/logs/, *.log (logs may contain sensitive data)
+# - All .md files (docs, deployment guides – keep out of public repo)
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Environment & secrets (never commit)
+# -----------------------------------------------------------------------------
+.env
+.env.*
+.env.local
+.env.development.local
+.env.test.local
+.env.production
+.env.production.local
+!.env.example
+
+# -----------------------------------------------------------------------------
+# Backend (Java / Spring Boot / Maven)
+# -----------------------------------------------------------------------------
+backend/target/
+backend/*.jar
+backend/**/*.jar
+backend/logs/
+backend/*.log
+backend/**/*.log
+# Production config (often contains DB password on server – do not commit)
+backend/application-prod.yml
+**/application-prod.yml
+**/*-prod.yml
+
+# -----------------------------------------------------------------------------
+# Frontend (Node / Vite / React)
+# -----------------------------------------------------------------------------
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.env
+frontend/.env.*
+
+# -----------------------------------------------------------------------------
+# Documentation: only root README and API doc are committed for GitHub
+# -----------------------------------------------------------------------------
+*.md
+!README.md
+!API.md
+**/*.md
+docs/
+
+# -----------------------------------------------------------------------------
+# IDE & OS
+# -----------------------------------------------------------------------------
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.code-workspace
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# -----------------------------------------------------------------------------
+# Misc
+# -----------------------------------------------------------------------------
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+.cache/

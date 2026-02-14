@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="002-create-place-table" author="system">
+        <comment>Create place table with common audit columns and geography point (WGS84)</comment>
+        <sql>
+            CREATE TABLE place (
+                id BIGSERIAL PRIMARY KEY,
+                uuid UUID NOT NULL UNIQUE,
+                created_by VARCHAR(255) NOT NULL,
+                created_date TIMESTAMP NOT NULL,
+                modified_by VARCHAR(255),
+                modified_date TIMESTAMP,
+                active BOOLEAN NOT NULL DEFAULT true,
+                name VARCHAR(255) NOT NULL,
+                type VARCHAR(100) NOT NULL,
+                location GEOGRAPHY(POINT, 4326) NOT NULL
+            );
+        </sql>
+    </changeSet>
+
+    <changeSet id="002-place-location-gist-index" author="system">
+        <comment>GIST index on location for efficient ST_DWithin and nearest-neighbor queries</comment>
+        <sql>CREATE INDEX idx_place_location_gist ON place USING GIST (location);</sql>
+    </changeSet>
+
+    <changeSet id="002-place-active-index" author="system">
+        <comment>Index on active for filtered spatial queries</comment>
+        <sql>CREATE INDEX idx_place_active ON place (active);</sql>
+    </changeSet>
+</databaseChangeLog>
